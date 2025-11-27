@@ -1,0 +1,49 @@
+[System]
+Name='fuzzy_1_clasico'
+Type='mamdani'
+Version=2.0
+NumInputs=1
+NumOutputs=1
+NumRules=9
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Error_Distancia'
+Range=[-800 800]
+NumMFs=9
+MF1='FFA-':'zmf',[-800 -300]
+MF2='FA-':'trimf',[-400 -350 -100]
+MF3='A-':'trimf',[-150 -100 -30]
+MF4='M-':'trimf',[-40 -30 -10]
+MF5='Z':'trimf',[-20 0 20]
+MF6='M+':'trimf',[10 30 40]
+MF7='A+':'trimf',[30 100 150]
+MF8='FA+':'trimf',[100 350 400]
+MF9='FFA+':'smf',[300 800]
+
+[Output1]
+Name='Potencia'
+Range=[225 255]
+NumMFs=7
+MF1='PMM-':'zmf',[230 220]
+MF2='PM-':'trimf',[226 229 232]
+MF3='P-':'trimf',[228 230 233]
+MF4='Z':'trimf',[232 233 235]
+MF5='P+':'trimf',[234 242 247]
+MF6='PM+':'trimf',[243 250 252]
+MF7='PMM+':'smf',[255 250]
+
+[Rules]
+1, 7 (1) : 1
+2, 6 (1) : 1
+3, 5 (1) : 1
+4, 4 (1) : 1
+5, 4 (1) : 1
+6, 4 (1) : 1
+7, 3 (1) : 1
+8, 2 (1) : 1
+9, 1 (1) : 1

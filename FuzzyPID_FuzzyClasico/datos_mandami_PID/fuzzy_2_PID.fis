@@ -1,0 +1,87 @@
+[System]
+Name='fuzzy_2_PID'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=3
+NumRules=21
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Error distancia'
+Range=[-800 800]
+NumMFs=9
+MF1='FFA+':'zmf',[-800 -300]
+MF2='FA+':'trimf',[-400 -350 -100]
+MF3='A+':'trimf',[-150 -100 -30]
+MF4='M+':'trimf',[-40 -30 -10]
+MF5='Z':'trimf',[-20 0 20]
+MF6='M-':'trimf',[10 30 40]
+MF7='A-':'trimf',[30 100 150]
+MF8='FA-':'trimf',[100 350 400]
+MF9='FFA-':'smf',[300 800]
+
+[Input2]
+Name='error distancia pasado '
+Range=[-800 800]
+NumMFs=9
+MF1='PFFA+':'zmf',[-800 -300]
+MF2='PFA+':'trimf',[-400 -350 -100]
+MF3='PA+':'trimf',[-150 -100 -30]
+MF4='PM+':'trimf',[-40 -30 -10]
+MF5='PZ+':'trimf',[-20 0 20]
+MF6='PM-':'trimf',[10 30 40]
+MF7='PA-':'trimf',[30 100 150]
+MF8='PFA-':'trimf',[100 350 400]
+MF9='PFFA-':'smf',[300 800]
+
+[Output1]
+Name='KP'
+Range=[-1 1]
+NumMFs=3
+MF1='NP':'zmf',[-1 -0.2]
+MF2='ZP':'trimf',[-0.4 0 0.4]
+MF3='PP':'smf',[0.2 1]
+
+[Output2]
+Name='KI'
+Range=[-0.8 0.8]
+NumMFs=3
+MF1='NI':'zmf',[-0.8 -0.3]
+MF2='ZI':'trimf',[-0.5 0.045 0.5]
+MF3='PI':'smf',[0.3 0.8]
+
+[Output3]
+Name='KD'
+Range=[-0.5 0.5]
+NumMFs=3
+MF1='ND':'zmf',[-0.5 -0.13]
+MF2='ZD':'trimf',[-0.35 0.01 0.35]
+MF3='PD':'smf',[0.13 0.5]
+
+[Rules]
+1 1, 2 0 0 (1) : 1
+2 1, 2 0 0 (1) : 1
+3 2, 2 2 0 (1) : 1
+4 3, 2 3 0 (1) : 1
+5 4, 2 3 2 (1) : 1
+6 5, 2 2 2 (1) : 1
+7 6, 2 0 2 (1) : 1
+8 7, 2 0 0 (1) : 1
+9 8, 2 0 0 (1) : 1
+9 9, 2 0 0 (1) : 1
+5 6, 2 3 2 (1) : 1
+5 5, 2 3 2 (1) : 1
+1 1, 3 0 0 (1) : 1
+2 2, 3 0 0 (1) : 1
+3 3, 3 2 0 (1) : 1
+4 4, 2 3 2 (1) : 1
+5 5, 2 2 2 (1) : 1
+6 6, 2 2 2 (1) : 1
+7 7, 3 0 0 (1) : 1
+8 8, 2 0 0 (1) : 1
+9 9, 2 0 0 (1) : 1
